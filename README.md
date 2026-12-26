@@ -24,7 +24,7 @@ As regras definem a situação. O Gemini só resume os casos com exceção, e o 
 
     !pip install -q -U google-genai
     !git clone https://github.com/v206783-ai/triagem-credito
-    !python triagem-credito/triagem_credito_ia.py
+    !python triagem-credito/main.py
 
 ## Saída
 
