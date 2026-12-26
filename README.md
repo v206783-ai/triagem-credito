@@ -1,6 +1,6 @@
 # Triagem de crédito
 
-Exercício em Python que separa casos de crédito para revisão humana e resume cada exceção com o Gemini. **Todos os dados são fictícios.**
+Projeto em Python que separa casos de crédito para revisão humana e resume cada exceção com o Gemini. **Todos os dados são fictícios.**
 
 ## Como funciona
 
