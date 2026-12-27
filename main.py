@@ -3,7 +3,7 @@ import csv
 
 from google import genai
 
-MODELO = "gemini-3.8-flash"  # confira no AI Studio os modelos gratuitos
+MODELO = "gemini-3.5-flash-lite"  # confira no AI Studio os modelos gratuitos
 client = genai.Client()  # lê a variável de ambiente GEMINI_API_KEY
 
 clientes = [
