@@ -34,6 +34,8 @@ def analisar(cliente):
 
 def resumir(client, cliente, motivos):
     """Pede ao LLM um resumo. Ele não aprova nem reprova."""
+    if "valor negativo nos dados" in motivos:
+        return "Há valor negativo nos dados. Corrija antes de analisar.", True
     dados = {k: v for k, v in cliente.items() if k != "nome"}
     prompt = (
         "Resuma em até 2 frases o risco deste caso fictício de crédito. "
