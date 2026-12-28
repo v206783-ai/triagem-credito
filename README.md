@@ -1,14 +1,15 @@
 # Triagem de crédito
 
-Projeto em Python que separa casos de crédito para revisão humana e resume cada exceção com o Gemini. **Todos os dados são fictícios.**
+Projeto em Python que separa casos de crédito para análise manual e resume cada exceção com o Gemini. **Todos os dados são fictícios.**
 
 ## Como funciona
 
-Um caso vai para revisão humana quando:
+Um caso vai para análise manual quando:
 
 - a renda é zero ou negativa;
 - dívidas e parcela, somadas, passam de 30% da renda;
-- há 2 ou mais atrasos.
+- há 2 ou mais atrasos;
+- dívidas, parcela ou atrasos têm valor negativo.
 
 Os limites são exemplos escolhidos para o exercício.
 
@@ -33,3 +34,20 @@ Dois arquivos com cliente, situação, motivos e resumo:
 
 - `resultado.csv`, separado por ponto e vírgula;
 - `resultado.xlsx`, com colunas ajustadas para leitura.
+
+## Testes
+
+    python -m unittest -v
+
+Os testes cobrem as regras e não precisam de chave da API.
+
+## Exemplo de saída
+
+| cliente | situacao | motivos |
+|---|---|---|
+| Cliente A | sem exceções | - |
+| Cliente B | ANÁLISE MANUAL | comprometimento de 46.7% da renda |
+
+## Limitação
+
+O código não verifica o texto gerado pelo Gemini. Uma pessoa precisa conferir cada resumo.
