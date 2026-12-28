@@ -22,10 +22,14 @@ As regras definem a situação. O Gemini só resume os casos com exceção, e o 
     from getpass import getpass
     os.environ["GEMINI_API_KEY"] = getpass("Cole sua chave: ")
 
-    !pip install -q -U google-genai
+    !pip install -q -U google-genai openpyxl
+    !rm -rf triagem-credito
     !git clone https://github.com/v206783-ai/triagem-credito
     !python triagem-credito/main.py
 
 ## Saída
 
-O arquivo `resultado.csv`, separado por ponto e vírgula, com cliente, situação, motivos e resumo.
+Dois arquivos com cliente, situação, motivos e resumo:
+
+- `resultado.csv`, separado por ponto e vírgula;
+- `resultado.xlsx`, com colunas ajustadas para leitura.
