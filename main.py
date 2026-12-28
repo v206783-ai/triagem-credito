@@ -2,6 +2,8 @@
 import csv
 
 from google import genai
+from openpyxl import Workbook
+from openpyxl.styles import Alignment, Font
 
 MODELO = "gemini-3.5-flash-lite"  # confira no AI Studio os modelos gratuitos
 client = genai.Client()  # lê a variável de ambiente GEMINI_API_KEY
@@ -47,14 +49,34 @@ def resumir(cliente, motivos):
         return f"ERRO ao gerar resumo: {erro}"
 
 
+CABECALHO = ["cliente", "situacao", "motivos", "resumo"]
+linhas = []
+for c in clientes:
+    motivos = analisar(c)
+    if motivos:
+        situacao, resumo = "REVISÃO HUMANA", resumir(c, motivos)
+    else:
+        situacao, resumo = "sem exceções", "-"
+    linhas.append([c["nome"], situacao, "; ".join(motivos) or "-", resumo])
+    print(c["nome"], "-", situacao, resumo)
+
 with open("resultado.csv", "w", newline="", encoding="utf-8-sig") as arquivo:
     escritor = csv.writer(arquivo, delimiter=";")
-    escritor.writerow(["cliente", "situacao", "motivos", "resumo"])
-    for c in clientes:
-        motivos = analisar(c)
-        if motivos:
-            situacao, resumo = "REVISÃO HUMANA", resumir(c, motivos)
-        else:
-            situacao, resumo = "sem exceções", ""
-        escritor.writerow([c["nome"], situacao, "; ".join(motivos), resumo])
-        print(c["nome"], "-", situacao, resumo)
+    escritor.writerow(CABECALHO)
+    escritor.writerows(linhas)
+
+# Planilha com colunas largas e texto quebrado, para ler sem cortes
+planilha = Workbook()
+aba = planilha.active
+aba.title = "Triagem"
+aba.append(CABECALHO)
+for linha in linhas:
+    aba.append(linha)
+for coluna, largura in zip("ABCD", (14, 20, 34, 80)):
+    aba.column_dimensions[coluna].width = largura
+for linha in aba.iter_rows():
+    for celula in linha:
+        celula.alignment = Alignment(wrap_text=True, vertical="top")
+        celula.font = Font(name="Arial", bold=celula.row == 1)
+planilha.save("resultado.xlsx")
+
